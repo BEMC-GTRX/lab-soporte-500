@@ -1,0 +1,20 @@
+# lab-soporte-500 (instalado por instalar.sh)
+# No se habilita al arrancar el equipo: solo funciona mientras practicas.
+[Unit]
+Description=Panel de temperaturas de la sala de servidores
+After=network.target
+RequiresMountsFor=/srv/labsala
+AssertPathIsMountPoint=/srv/labsala
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/labsala/panel.py
+User=labsala
+Group=labsala
+# Sin privilegios y con permiso de escritura solo en su carpeta.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/labsala/panel
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

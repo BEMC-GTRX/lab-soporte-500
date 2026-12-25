@@ -1,0 +1,7 @@
+# Archivos habituales del editor y del sistema operativo
+.DS_Store
+*.swp
+*.swo
+*~
+__pycache__/
+*.log

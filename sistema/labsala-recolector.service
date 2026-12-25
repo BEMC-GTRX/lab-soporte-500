@@ -1,0 +1,22 @@
+# lab-soporte-500 (instalado por instalar.sh)
+# No se habilita al arrancar el equipo: solo funciona mientras practicas.
+[Unit]
+Description=Recolector de temperaturas de la sala de servidores
+RequiresMountsFor=/srv/labsala
+AssertPathIsMountPoint=/srv/labsala
+
+[Service]
+EnvironmentFile=/etc/labsala/recolector.conf
+ExecStart=/usr/bin/python3 -I /opt/labsala/recolector.py
+User=labsala
+Group=labsala
+RuntimeDirectory=labsala
+RuntimeDirectoryMode=0755
+# Sin privilegios, sin red y con permiso de escritura solo en su carpeta.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/labsala/recolector
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+PrivateNetwork=yes

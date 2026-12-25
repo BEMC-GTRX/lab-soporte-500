@@ -1,0 +1,11 @@
+# lab-soporte-500 (instalado por instalar.sh)
+# Disco de datos simulado: un archivo de 100 MB que se monta como si fuera un disco.
+# No se monta al arrancar el equipo: solo mientras practicas.
+[Unit]
+Description=Disco de datos del servidor de la sala (simulado, 100 MB)
+
+[Mount]
+What=/var/lib/labsala/disco.img
+Where=/srv/labsala
+Type=ext4
+Options=loop,nosuid,nodev,noexec
